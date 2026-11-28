@@ -20,6 +20,7 @@ RESTful API для управления постами личного блога
 - **FastAPI** + **Uvicorn**
 - **SQLAlchemy** + **SQLite**
 - **Pydantic v2**
+- **Pytest** + **httpx** (`TestClient`)
 - **OpenAPI / Swagger**
 
 ---
@@ -30,6 +31,7 @@ RESTful API для управления постами личного блога
 - `models.py` — ORM-модель `Post` (таблица `posts` в SQLite).
 - `schemas.py` — Pydantic-схемы запросов и ответов (`PostBase`, `PostCreate`, `PostUpdate`, `PostResponse`).
 - `database.py` — настройка подключения к SQLite, фабрика сессий `SessionLocal` и генератор `get_db`.
+- `tests/` — интеграционные API-тесты (`conftest.py`, `test_posts.py`) на изолированной in-memory SQLite БД.
 - `requirements.txt` — зависимости проекта.
 - `TZ.md` — техническое задание проекта.
 
@@ -147,4 +149,14 @@ curl -X PUT "http://127.0.0.1:8000/posts/1" \
 
 ```bash
 curl -X DELETE "http://127.0.0.1:8000/posts/1"
+```
+
+---
+
+## Запуск тестов
+
+Интеграционные тесты проверяют CRUD-операции, поиск по `term`, коды `404` и негативные сценарии валидации (`422`) с использованием изолированной БД SQLite в памяти (`sqlite:///:memory:`).
+
+```bash
+pytest -v
 ```
